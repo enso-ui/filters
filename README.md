@@ -315,6 +315,29 @@ Slot props:
 - `minClearEvents`
 - `maxClearEvents`
 
+### `RadioFilter`
+
+Available since 3.3.16. Import `RadioFilter` from `@enso-ui/filters/bulma` for a single selection rendered as a native radio group. Bind `v-model` to the selected option's `value`. Each item in `options` has a `value`, a `label`, and an optional `class` for the label.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { RadioFilter } from '@enso-ui/filters/bulma';
+
+const status = ref('all');
+const options = [
+    { value: 'all', label: 'All' },
+    { value: 'active', label: 'Active' },
+];
+</script>
+
+<template>
+    <RadioFilter v-model="status" name="status" :options="options" />
+</template>
+```
+
+`name` labels the group and names its radio inputs. Use distinct names for separate groups in the same form. When omitted, the component generates a name. `compact` hides the heading, `i18n` translates the heading and option labels, and either `readonly` or `disabled` prevents changes.
+
 ## Depends On
 
 - [`@enso-ui/datepicker`](https://docs.laravel-enso.com/frontend/datepicker.html) [↗](https://github.com/enso-ui/datepicker)
